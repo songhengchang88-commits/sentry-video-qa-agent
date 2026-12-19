@@ -1,0 +1,679 @@
+{
+  "version": "v2",
+  "sentry_dsn_configured": true,
+  "conversation_id": "9724ca4f599245c9888f554c97116c5b",
+  "wall_ms": 9.8,
+  "stats": {
+    "model_calls": 5,
+    "tool_calls": 26,
+    "retries": 0,
+    "input_tokens": 225,
+    "output_tokens": 15
+  },
+  "results": [
+    {
+      "job": "job-01-clean",
+      "verdict": "PASS",
+      "expected": "PASS",
+      "correct": true
+    },
+    {
+      "job": "job-02-loud",
+      "verdict": "REJECT",
+      "expected": "REJECT",
+      "correct": true
+    },
+    {
+      "job": "job-03-oversaturated",
+      "verdict": "REJECT",
+      "expected": "REJECT",
+      "correct": true
+    },
+    {
+      "job": "job-04-no-captions",
+      "verdict": "REJECT",
+      "expected": "REJECT",
+      "correct": true
+    },
+    {
+      "job": "job-05-clean-long",
+      "verdict": "PASS",
+      "expected": "PASS",
+      "correct": true
+    },
+    {
+      "job": "job-06-missing-asset",
+      "verdict": "ERROR:missing_asset",
+      "expected": "ERROR",
+      "correct": true
+    }
+  ],
+  "accuracy": "6/6",
+  "trace_tree": [
+    {
+      "name": "invoke_agent video-qa-v2",
+      "op": "gen_ai.invoke_agent",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "video-qa-v2",
+        "gen_ai.conversation.id": "9724ca4f599245c9888f554c97116c5b",
+        "qa.job_id": "job-01-clean",
+        "qa.verdict": "PASS",
+        "qa.expected": "PASS"
+      },
+      "children": [
+        {
+          "name": "execute_tool probe_media",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "probe_media",
+            "gen_ai.tool.call.id": "0e1ab4d47cb8",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"bytes\": 8800, \"sha256\": \"0934ceb382a592a1\"}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "b9c7df402437f899",
+          "duration_ms": 0.25,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_loudness",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_loudness",
+            "gen_ai.tool.call.id": "076089bada41",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": -14.0, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "876179d6d0ec7c65",
+          "duration_ms": 0.03,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_saturation",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_saturation",
+            "gen_ai.tool.call.id": "0e35ca4293be",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 1.02, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "ba181a23ab33e43b",
+          "duration_ms": 0.02,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_captions",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_captions",
+            "gen_ai.tool.call.id": "00701519f2a4",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 0.99, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "9cad0daa967f022f",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_duration",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_duration",
+            "gen_ai.tool.call.id": "e52e7795aa61",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 32, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "b08ee5ec046a88b4",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "chat verdict",
+          "op": "gen_ai.chat",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "local-qa-policy-v1",
+            "gen_ai.response.model": "local-qa-policy-v1",
+            "gen_ai.usage.input_tokens": 45,
+            "gen_ai.usage.output_tokens": 1,
+            "gen_ai.usage.total_tokens": 46,
+            "qa.tokens_estimated": true,
+            "gen_ai.input.messages": "You are a video QA agent. Check results:\nloudness: PASS value=-14.0\nsaturation: PASS value=1.02\ncaptions: PASS value=0.99\nduration: PASS value=32\nReply PASS or REJECT with reasons.",
+            "gen_ai.output.messages": "PASS"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "b0548d4e59ae952e",
+          "duration_ms": 0.02,
+          "status": "ok"
+        }
+      ],
+      "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+      "span_id": "831516b2c353f75a",
+      "duration_ms": 1.64,
+      "status": "ok"
+    },
+    {
+      "name": "invoke_agent video-qa-v2",
+      "op": "gen_ai.invoke_agent",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "video-qa-v2",
+        "gen_ai.conversation.id": "9724ca4f599245c9888f554c97116c5b",
+        "qa.job_id": "job-02-loud",
+        "qa.verdict": "REJECT",
+        "qa.expected": "REJECT"
+      },
+      "children": [
+        {
+          "name": "execute_tool probe_media",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "probe_media",
+            "gen_ai.tool.call.id": "6a21045cc5cc",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"bytes\": 8400, \"sha256\": \"8bd25261ff71c51f\"}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "bf3932403a20ea04",
+          "duration_ms": 1.35,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_loudness",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_loudness",
+            "gen_ai.tool.call.id": "6e33a1788e9b",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": -8.5, \"pass\": false}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "bd599b505dc520f2",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_saturation",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_saturation",
+            "gen_ai.tool.call.id": "31ffc2c32909",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 1.05, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "8bdf66dcffb87bdb",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_captions",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_captions",
+            "gen_ai.tool.call.id": "03bbf0e7d3eb",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 0.98, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "83167887164730c4",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_duration",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_duration",
+            "gen_ai.tool.call.id": "750396776113",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 28, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "b70d777f6149bbb8",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "chat verdict",
+          "op": "gen_ai.chat",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "local-qa-policy-v1",
+            "gen_ai.response.model": "local-qa-policy-v1",
+            "gen_ai.usage.input_tokens": 45,
+            "gen_ai.usage.output_tokens": 4,
+            "gen_ai.usage.total_tokens": 49,
+            "qa.tokens_estimated": true,
+            "gen_ai.input.messages": "You are a video QA agent. Check results:\nloudness: FAIL value=-8.5\nsaturation: PASS value=1.05\ncaptions: PASS value=0.98\nduration: PASS value=28\nReply PASS or REJECT with reasons.",
+            "gen_ai.output.messages": "REJECT: loudness"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "94f93f45afb97ea2",
+          "duration_ms": 0.02,
+          "status": "ok"
+        }
+      ],
+      "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+      "span_id": "a9c3252f27427bd9",
+      "duration_ms": 2.0,
+      "status": "ok"
+    },
+    {
+      "name": "invoke_agent video-qa-v2",
+      "op": "gen_ai.invoke_agent",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "video-qa-v2",
+        "gen_ai.conversation.id": "9724ca4f599245c9888f554c97116c5b",
+        "qa.job_id": "job-03-oversaturated",
+        "qa.verdict": "REJECT",
+        "qa.expected": "REJECT"
+      },
+      "children": [
+        {
+          "name": "execute_tool probe_media",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "probe_media",
+            "gen_ai.tool.call.id": "80fbb6bb1ef7",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"bytes\": 12000, \"sha256\": \"468c6609dc7b1f3c\"}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "b2b21c6b3149208f",
+          "duration_ms": 0.4,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_loudness",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_loudness",
+            "gen_ai.tool.call.id": "4a5a9211cad3",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": -14.5, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "9fd594eaa715ac9e",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_saturation",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_saturation",
+            "gen_ai.tool.call.id": "c21d03b6ea46",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 1.45, \"pass\": false}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "a073213a9c078143",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_captions",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_captions",
+            "gen_ai.tool.call.id": "2641a7cbc514",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 0.97, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "9c3256dc3caeb993",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_duration",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_duration",
+            "gen_ai.tool.call.id": "8901e20e43b7",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 40, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "8250468852a627b4",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "chat verdict",
+          "op": "gen_ai.chat",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "local-qa-policy-v1",
+            "gen_ai.response.model": "local-qa-policy-v1",
+            "gen_ai.usage.input_tokens": 45,
+            "gen_ai.usage.output_tokens": 5,
+            "gen_ai.usage.total_tokens": 50,
+            "qa.tokens_estimated": true,
+            "gen_ai.input.messages": "You are a video QA agent. Check results:\nloudness: PASS value=-14.5\nsaturation: FAIL value=1.45\ncaptions: PASS value=0.97\nduration: PASS value=40\nReply PASS or REJECT with reasons.",
+            "gen_ai.output.messages": "REJECT: saturation"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "a0c236f99a696243",
+          "duration_ms": 0.02,
+          "status": "ok"
+        }
+      ],
+      "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+      "span_id": "8d4e781cb33ac6ac",
+      "duration_ms": 1.69,
+      "status": "ok"
+    },
+    {
+      "name": "invoke_agent video-qa-v2",
+      "op": "gen_ai.invoke_agent",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "video-qa-v2",
+        "gen_ai.conversation.id": "9724ca4f599245c9888f554c97116c5b",
+        "qa.job_id": "job-04-no-captions",
+        "qa.verdict": "REJECT",
+        "qa.expected": "REJECT"
+      },
+      "children": [
+        {
+          "name": "execute_tool probe_media",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "probe_media",
+            "gen_ai.tool.call.id": "c16a10100a26",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"bytes\": 11200, \"sha256\": \"f57f6b7b1875e407\"}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "b3a54c440c32d10a",
+          "duration_ms": 0.17,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_loudness",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_loudness",
+            "gen_ai.tool.call.id": "6aa0c6c99585",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": -13.0, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "9d2aedf9df0e0dba",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_saturation",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_saturation",
+            "gen_ai.tool.call.id": "737eac14f4a9",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 0.98, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "8e0d3c0c6919284c",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_captions",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_captions",
+            "gen_ai.tool.call.id": "41ee5f9d016d",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 0.41, \"pass\": false}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "ac623d12c14fe5bb",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_duration",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_duration",
+            "gen_ai.tool.call.id": "c2a75e395a49",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 25, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "9ac3b89110d9be84",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "chat verdict",
+          "op": "gen_ai.chat",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "local-qa-policy-v1",
+            "gen_ai.response.model": "local-qa-policy-v1",
+            "gen_ai.usage.input_tokens": 45,
+            "gen_ai.usage.output_tokens": 4,
+            "gen_ai.usage.total_tokens": 49,
+            "qa.tokens_estimated": true,
+            "gen_ai.input.messages": "You are a video QA agent. Check results:\nloudness: PASS value=-13.0\nsaturation: PASS value=0.98\ncaptions: FAIL value=0.41\nduration: PASS value=25\nReply PASS or REJECT with reasons.",
+            "gen_ai.output.messages": "REJECT: captions"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "875bfb39add8174c",
+          "duration_ms": 0.04,
+          "status": "ok"
+        }
+      ],
+      "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+      "span_id": "92bcbb57e2774481",
+      "duration_ms": 0.97,
+      "status": "ok"
+    },
+    {
+      "name": "invoke_agent video-qa-v2",
+      "op": "gen_ai.invoke_agent",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "video-qa-v2",
+        "gen_ai.conversation.id": "9724ca4f599245c9888f554c97116c5b",
+        "qa.job_id": "job-05-clean-long",
+        "qa.verdict": "PASS",
+        "qa.expected": "PASS"
+      },
+      "children": [
+        {
+          "name": "execute_tool probe_media",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "probe_media",
+            "gen_ai.tool.call.id": "6ae4616d5f6b",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"bytes\": 10800, \"sha256\": \"9a0104ba2397c683\"}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "a624ec91360f1992",
+          "duration_ms": 0.66,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_loudness",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_loudness",
+            "gen_ai.tool.call.id": "8e69e57ac755",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": -15.0, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "bc71e95c849e60c2",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_saturation",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_saturation",
+            "gen_ai.tool.call.id": "52e404a6f977",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 0.92, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "839e012bbb67505c",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_captions",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_captions",
+            "gen_ai.tool.call.id": "3e24dc290604",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 1.0, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "85ac9b19a9804b69",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool check_duration",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "check_duration",
+            "gen_ai.tool.call.id": "95072bade326",
+            "gen_ai.tool.success": true,
+            "gen_ai.tool.result": "{\"value\": 61, \"pass\": true}"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "89b6edbb43fe88f2",
+          "duration_ms": 0.01,
+          "status": "ok"
+        },
+        {
+          "name": "chat verdict",
+          "op": "gen_ai.chat",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.request.model": "local-qa-policy-v1",
+            "gen_ai.response.model": "local-qa-policy-v1",
+            "gen_ai.usage.input_tokens": 45,
+            "gen_ai.usage.output_tokens": 1,
+            "gen_ai.usage.total_tokens": 46,
+            "qa.tokens_estimated": true,
+            "gen_ai.input.messages": "You are a video QA agent. Check results:\nloudness: PASS value=-15.0\nsaturation: PASS value=0.92\ncaptions: PASS value=1.0\nduration: PASS value=61\nReply PASS or REJECT with reasons.",
+            "gen_ai.output.messages": "PASS"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "9df71f2fa7516190",
+          "duration_ms": 0.01,
+          "status": "ok"
+        }
+      ],
+      "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+      "span_id": "9f80c829d1937007",
+      "duration_ms": 1.18,
+      "status": "ok"
+    },
+    {
+      "name": "invoke_agent video-qa-v2",
+      "op": "gen_ai.invoke_agent",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "video-qa-v2",
+        "gen_ai.conversation.id": "9724ca4f599245c9888f554c97116c5b",
+        "qa.job_id": "job-06-missing-asset",
+        "qa.verdict": "ERROR:missing_asset",
+        "qa.expected": "ERROR"
+      },
+      "children": [
+        {
+          "name": "execute_tool probe_media",
+          "op": "gen_ai.execute_tool",
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "probe_media",
+            "gen_ai.tool.call.id": "a4fbdfbc7059",
+            "gen_ai.tool.success": false,
+            "gen_ai.tool.error": "FileNotFoundError: data/assets/job-06-missing-asset.mp4",
+            "error.type": "FileNotFoundError"
+          },
+          "children": [],
+          "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+          "span_id": "959ea9e93e48c5cc",
+          "duration_ms": 0.23,
+          "status": "error"
+        }
+      ],
+      "trace_id": "51cf13481a1043a08e4b9bbb56cb9066",
+      "span_id": "81d7b648137993d2",
+      "duration_ms": 0.36,
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.venv/
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc
+# Internal only — contains personal/account details, never publish
+PLAN.md
+PUSH_CHECKLIST.md
+LOCAL_TRACE_READY.md
